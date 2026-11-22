@@ -72,6 +72,28 @@ Pro 版では、出店者が増えてきたときのためのツールが追加�
 
 簡単に言えば、**Multi-Vendor = 多くの出店者のための市場、Multi-Store = あなた自身の複数のストア** です。商品がすべてあなたのもので、複数のドメインが必要なだけであれば、Multi-Store をお使いください：[gp247.net/en/product/multi-store-pro.html](https://gp247.net/en/product/multi-store-pro.html)。
 
+## 画面キャプチャ
+
+**ショップページ（ストアフロント）**
+
+![ストアフロントのショップページ：カバー、ロゴ、確認済みバッジ、信頼指標と「商品・レビュー・情報」タブ](https://raw.githubusercontent.com/gp247net/gp247-docs/main/assets/MultiVendor/mv-shop-page_ja.png)
+
+**ショップ一覧（ストアフロント）**
+
+![ストアフロントのショップ一覧：各ショップの評価、商品数、参加日](https://raw.githubusercontent.com/gp247net/gp247-docs/main/assets/MultiVendor/mv-shop-directory_ja.png)
+
+**販売者管理画面**
+
+![販売者管理画面 /vendor_admin：自分のショップの注文・売上グラフを表示するダッシュボード](https://raw.githubusercontent.com/gp247net/gp247-docs/main/assets/MultiVendor/mv-free-vendor-dashboard_ja.png)
+
+**ベンダーストア**
+
+![ベンダーストア一覧：開店／閉店スイッチ、適用中の手数料率、各ショップの設定ボタン](https://raw.githubusercontent.com/gp247net/gp247-docs/main/assets/MultiVendor/mv-free-stores_ja.png)
+
+**クイック設定（Free、Pro 項目はロック）**
+
+![Free 版のクイック設定：Free の項目は編集でき、Pro の項目には鍵付きの Pro ラベル](https://raw.githubusercontent.com/gp247net/gp247-docs/main/assets/MultiVendor/mv-free-config_ja.png)
+
 ## ドキュメント
 詳細なガイドは GP247 のドキュメントサイトにあります — **唯一の情報源** であり、常に最新版です：
 

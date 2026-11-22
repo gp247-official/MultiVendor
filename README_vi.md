@@ -72,6 +72,28 @@ Hai plugin cùng nói về "nhiều cửa hàng" nhưng là **hai mô hình kinh
 
 Nói ngắn gọn: **Multi-Vendor = một cái chợ cho nhiều người bán; Multi-Store = nhiều cửa hàng của chính bạn.** Nếu tất cả hàng hoá đều là của bạn và bạn chỉ cần nhiều tên miền, hãy dùng Multi-Store: [gp247.net/vi/product/multi-store-pro.html](https://gp247.net/vi/product/multi-store-pro.html).
 
+## Ảnh chụp màn hình
+
+**Trang gian hàng (storefront)**
+
+![Trang gian hàng ngoài storefront: ảnh bìa, logo, nhãn đã xác minh, chỉ số uy tín và các tab Sản phẩm · Đánh giá · Thông tin](https://raw.githubusercontent.com/gp247net/gp247-docs/main/assets/MultiVendor/mv-shop-page_vi.png)
+
+**Danh bạ gian hàng (storefront)**
+
+![Danh bạ gian hàng ngoài storefront: mỗi gian hàng kèm điểm đánh giá, số sản phẩm và ngày tham gia](https://raw.githubusercontent.com/gp247net/gp247-docs/main/assets/MultiVendor/mv-shop-directory_vi.png)
+
+**Khu quản trị người bán**
+
+![Khu quản trị người bán /vendor_admin: dashboard với biểu đồ đơn hàng và doanh thu của riêng gian hàng đó](https://raw.githubusercontent.com/gp247net/gp247-docs/main/assets/MultiVendor/mv-free-vendor-dashboard_vi.png)
+
+**Danh sách gian hàng**
+
+![Danh sách gian hàng: công tắc mở/đóng, tỷ lệ hoa hồng đang áp dụng và nút cấu hình của từng gian hàng](https://raw.githubusercontent.com/gp247net/gp247-docs/main/assets/MultiVendor/mv-free-stores_vi.png)
+
+**Cấu hình nhanh (Free, thiết lập Pro bị khoá)**
+
+![Cấu hình nhanh ở bản Free: thiết lập Free sửa được, thiết lập Pro có nhãn khoá Pro](https://raw.githubusercontent.com/gp247net/gp247-docs/main/assets/MultiVendor/mv-free-config_vi.png)
+
 ## Tài liệu
 Hướng dẫn chi tiết nằm trên trang tài liệu của GP247 — **một nguồn duy nhất**, luôn là bản mới nhất:
 
