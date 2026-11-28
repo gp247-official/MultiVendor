@@ -76,23 +76,23 @@ In one line: **Multi-Vendor is a marketplace for other people's shops; Multi-Sto
 
 **Shop page (storefront)**
 
-![Shop page on the storefront: cover, logo, verified badge, trust signals and the Products · Reviews · Info tabs](https://raw.githubusercontent.com/gp247net/gp247-docs/main/assets/MultiVendor/mv-shop-page_en.png)
+![Shop page on the storefront: cover, logo, verified badge, trust signals and the Products · Reviews · Info tabs](https://raw.githubusercontent.com/gp247-official/gp247-docs/main/assets/MultiVendor/mv-shop-page_en.png)
 
 **Shop directory (storefront)**
 
-![Shop directory on the storefront: every shop with its rating, product count and join date](https://raw.githubusercontent.com/gp247net/gp247-docs/main/assets/MultiVendor/mv-shop-directory_en.png)
+![Shop directory on the storefront: every shop with its rating, product count and join date](https://raw.githubusercontent.com/gp247-official/gp247-docs/main/assets/MultiVendor/mv-shop-directory_en.png)
 
 **Seller admin area**
 
-![Seller admin area /vendor_admin: dashboard with order and revenue charts of the seller's own shop](https://raw.githubusercontent.com/gp247net/gp247-docs/main/assets/MultiVendor/mv-free-vendor-dashboard_en.png)
+![Seller admin area /vendor_admin: dashboard with order and revenue charts of the seller's own shop](https://raw.githubusercontent.com/gp247-official/gp247-docs/main/assets/MultiVendor/mv-free-vendor-dashboard_en.png)
 
 **Vendor stores**
 
-![Vendor stores list: open/close switch, the commission rate in force and the config button of each shop](https://raw.githubusercontent.com/gp247net/gp247-docs/main/assets/MultiVendor/mv-free-stores_en.png)
+![Vendor stores list: open/close switch, the commission rate in force and the config button of each shop](https://raw.githubusercontent.com/gp247-official/gp247-docs/main/assets/MultiVendor/mv-free-stores_en.png)
 
 **Quick configuration (Free, Pro settings locked)**
 
-![Quick configuration in the free edition: Free settings are editable, Pro settings carry a locked Pro label](https://raw.githubusercontent.com/gp247net/gp247-docs/main/assets/MultiVendor/mv-free-config_en.png)
+![Quick configuration in the free edition: Free settings are editable, Pro settings carry a locked Pro label](https://raw.githubusercontent.com/gp247-official/gp247-docs/main/assets/MultiVendor/mv-free-config_en.png)
 
 ## Documentation
 The detailed guides live on the GP247 documentation site — **one source**, always the current version:
