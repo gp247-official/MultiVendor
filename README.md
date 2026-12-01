@@ -82,9 +82,9 @@ In one line: **Multi-Vendor is a marketplace for other people's shops; Multi-Sto
 
 ![Shop directory on the storefront: every shop with its rating, product count and join date](https://raw.githubusercontent.com/gp247-official/gp247-docs/main/assets/MultiVendor/mv-shop-directory_en.png)
 
-**Seller admin area**
+**Vendor admin area**
 
-![Seller admin area /vendor_admin: dashboard with order and revenue charts of the seller's own shop](https://raw.githubusercontent.com/gp247-official/gp247-docs/main/assets/MultiVendor/mv-free-vendor-dashboard_en.png)
+![Vendor admin area /vendor_admin: dashboard with order and revenue charts of the vendor's own shop](https://raw.githubusercontent.com/gp247-official/gp247-docs/main/assets/MultiVendor/mv-free-vendor-dashboard_en.png)
 
 **Vendor stores**
 
