@@ -73,8 +73,8 @@ final class VendorNotifier
 
     /**
      * Tier gate — the only place the Free/Pro split for notifications lives.
-     * Until the tier packages exist (S4) every event is allowed; S4 replaces the
-     * body with the licence entitlement check and keeps FREE_EVENTS always on.
+     * FREE_EVENTS (the new-order mail to vendors) are always on; the other mails are
+     * sent only when the Pro package is registered on the site (Tier::isPro()).
      */
     public static function tierAllows(string $event): bool
     {
