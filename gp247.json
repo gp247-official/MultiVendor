@@ -7,7 +7,7 @@
     "configGroup": "Plugins",
     "configCode": "Business",
     "configKey": "MultiVendor",
-    "version": "1.2.0",
+    "version": "1.2.1",
     "requireCore": ["3.24"],
     "minUpdateFrom": "1.0",
     "requireComposerPackages": ["gp247/shop"],

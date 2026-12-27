@@ -4,7 +4,7 @@
     core 2.x ships <x-gp247::rich-editor>, but that component binds through
     $wire and only works inside a Livewire component. These screens are classic
     controller-rendered forms, so this partial drives the very same self-hosted
-    TinyMCE build directly against a normal <textarea name="…">, which the form
+    editor build directly (HugeRTE from core 3.26, under the name `tinymce`) against a normal <textarea name="…">, which the form
     then submits as usual. It replaces v1's CKEditor + jQuery adapter (CKEditor
     was loaded from public/vendor/ckeditor and its adapter needs jQuery).
 
@@ -66,10 +66,33 @@
                 skin: document.documentElement.classList.contains('dark') ? 'oxide-dark' : 'oxide',
                 content_css: document.documentElement.classList.contains('dark') ? 'dark' : 'default',
                 setup: function (editor) {
+                    // A picture pasted or dropped would be saved as text inside the product: megabytes per product.
+                    editor.on('paste drop', function (event) {
+                        var data = event.clipboardData || event.dataTransfer;
+                        var files = Array.prototype.slice.call((data && data.files) || []);
+                        var types = Array.prototype.slice.call((data && data.types) || []);
+                        var hasImage = files.some(function (file) { return file.type.indexOf('image/') === 0; });
+                        var hasText = types.some(function (type) { return type.indexOf('text/') === 0; });
+                        if (hasImage && !hasText) {
+                            event.preventDefault();
+                            event.stopImmediatePropagation();
+                            editor.notificationManager.open({ text: el.dataset.noPastedImage, type: 'warning', timeout: 8000 });
+                        }
+                    }, true);
                     // Keep the textarea authoritative: the form posts its value.
                     editor.on('change keyup', function () {
                         editor.save();
                     });
+                },
+                // Keep /storage/… as chosen: a path relative to this screen breaks everywhere else.
+                convert_urls: false,
+                paste_data_images: false,
+                paste_preprocess: function (editor, args) {
+                    var html = args.content.replace(/<img\b[^>]*\bsrc\s*=\s*["']?(?:data|blob|file):[^>]*>/gi, '');
+                    if (html !== args.content) {
+                        args.content = html;
+                        editor.notificationManager.open({ text: el.dataset.noPastedImage, type: 'warning', timeout: 8000 });
+                    }
                 },
                 // Route the editor's file pickers through LFM, as v1 did.
                 file_picker_callback: function (callback) {
@@ -105,6 +128,7 @@
         data-lfm-prefix="{{ $lfmPrefix }}"
         data-media-type="{{ $mediaType }}"
         data-tinymce-base="{{ $tinymceBase }}"
+        data-no-pasted-image="{{ gp247_language_quickly('admin.editor_no_pasted_image', 'Pictures cannot be pasted or dropped here. Use the Image button to choose one from the file manager.') }}"
         class="block w-full rounded-lg border px-3 py-2 text-sm shadow-sm dark:bg-gray-700 dark:text-gray-100 {{ $error ? 'border-red-400 dark:border-red-500' : 'border-gray-300 dark:border-gray-600' }}">{{ $value ?? '' }}</textarea>
 
     @if ($error)
