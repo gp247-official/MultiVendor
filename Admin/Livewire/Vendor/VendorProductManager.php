@@ -5,6 +5,7 @@ namespace App\GP247\Plugins\MultiVendor\Admin\Livewire\Vendor;
 use App\GP247\Plugins\MultiVendor\Kyc\Kyc;
 use App\GP247\Plugins\MultiVendor\Plans\Plan;
 use App\GP247\Plugins\MultiVendor\Models\VendorProductCategory;
+use GP247\Core\Support\RichHtmlCleaner;
 use Illuminate\Contracts\View\View;
 
 /**
@@ -208,12 +209,13 @@ class VendorProductManager extends \GP247\Shop\Admin\Livewire\ProductManager
      * Persist the product through the inherited pipeline (main row + descriptions +
      * custom fields + categories + images + variants + composition + pricing +
      * tags, store_id forced to the vendor's own store by resolveCreateStore()),
-     * with two vendor extras:
+     * with three vendor extras:
      *
      *   - approve gate: when the marketplace does not auto-approve, force the
      *     payload's `approve` to 0 BEFORE the parent maps it to the product row, so
      *     the inherited productAttributes() actually persists the product as
      *     unapproved (the blade's approve checkbox cannot override the gate).
+     *   - content: cleaned of everything but formatting (RichHtmlCleaner).
      *   - vendor category: after the parent sets $this->editingId (create + edit),
      *     rewrite the 1-1 vendor_product_category pivot for this product.
      *
@@ -237,6 +239,15 @@ class VendorProductManager extends \GP247\Shop\Admin\Livewire\ProductManager
         $needsReview = !$this->vendorCanSelfApprove();
         if ($needsReview) {
             $data['approve'] = 0;
+        }
+
+        // The product page prints the content as HTML to shoppers and to the administrator who
+        // reviews it, so what a vendor writes keeps its formatting only.
+        $cleaner = new RichHtmlCleaner;
+        foreach ($this->desc as $lang => $texts) {
+            if (isset($texts['content'])) {
+                $this->desc[$lang]['content'] = $cleaner->clean((string) $texts['content']);
+            }
         }
 
         parent::persist($data);

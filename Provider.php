@@ -10,6 +10,7 @@
 
         $this->commands([
             \App\GP247\Plugins\MultiVendor\Commands\SampleData::class,
+            \App\GP247\Plugins\MultiVendor\Commands\CleanProductContent::class,
         ]);
 
         config(['auth.guards.vendor.driver' => 'session']);

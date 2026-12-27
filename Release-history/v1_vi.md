@@ -5,6 +5,11 @@
 ## Giới thiệu
 Trang này ghi các phiên bản của plugin MultiVendor và những thay đổi đáng chú ý trong mỗi bản, để chủ sàn biết mình đang dùng bản nào và nâng cấp thì được gì. Tính năng chi tiết xem [tài liệu Tổng quan sàn](https://gp247.net/vi/docs/plugin-multi-vendor/multi-vendor-overview.html) trên gp247.net.
 
+## Phiên bản 1.2.0
+- **Nội dung sản phẩm vendor viết chỉ giữ phần định dạng.** Tiêu đề, danh sách, bảng, màu chữ, ảnh, link và video nhúng từ YouTube hoặc Vimeo được giữ; script, form, khung nhúng của trang khác, class CSS và kiểu đặt một khối đè lên trang bị bỏ khi vendor lưu. HTML trong banner của vendor theo cùng quy tắc. Sản phẩm của chính sàn không bị ảnh hưởng.
+- **Kiểm nội dung đã lưu trước bản này.** `php artisan gp247:vendor-clean-content` liệt kê sản phẩm của vendor còn chứa phần form không nhận nữa và không đổi gì. Sau khi sao lưu cơ sở dữ liệu, thêm `--execute` để làm sạch; nội dung cũ được giữ ở `storage/backups/multi-vendor/`.
+- Cần GP247 Core 3.24 trở lên (`requireCore` 3.24): cập nhật core trước.
+
 ## Phiên bản 1.1.7
 Khuyến nghị mọi sàn cập nhật.
 - **Nội dung vendor và khách nhập luôn hiện dạng chữ thường.** Mô tả gian hàng ở tab **Thông tin gian hàng** và thông tin khách ở màn đơn hàng của vendor hiện đúng như đã gõ, không bao giờ thành HTML.

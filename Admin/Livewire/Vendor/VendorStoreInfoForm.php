@@ -3,6 +3,7 @@
 namespace App\GP247\Plugins\MultiVendor\Admin\Livewire\Vendor;
 
 use GP247\Core\AdminShell\Http\Livewire\WebsiteInfo;
+use GP247\Core\Models\AdminStoreDescription;
 use Illuminate\Contracts\View\View;
 
 /**
@@ -73,6 +74,27 @@ class VendorStoreInfoForm extends WebsiteInfo
      */
     protected function authorizeAction(string $method): void
     {
+    }
+
+    /**
+     * Save the vendor's own fields; the maintenance texts keep their stored value.
+     *
+     * WHY: the parent writes every description field, and `desc` is a public property, so a
+     * forged request could store its own maintenance HTML although the screen has no such
+     * field (a vendor has no maintenance control, Decision Q3-A).
+     *
+     * @return void
+     */
+    public function save(): void
+    {
+        $stored = AdminStoreDescription::where('store_id', $this->storeContext())->get()->keyBy('lang');
+        foreach (array_keys($this->languages()) as $lang) {
+            foreach (['maintain_content', 'maintain_note'] as $field) {
+                $this->desc[$lang][$field] = (string) ($stored[$lang]->{$field} ?? '');
+            }
+        }
+
+        parent::save();
     }
 
     /**

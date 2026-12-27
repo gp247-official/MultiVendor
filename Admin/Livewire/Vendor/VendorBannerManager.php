@@ -3,6 +3,7 @@
 namespace App\GP247\Plugins\MultiVendor\Admin\Livewire\Vendor;
 
 use App\GP247\Plugins\MultiVendor\Support\LinkUrl;
+use GP247\Core\Support\RichHtmlCleaner;
 use GP247\Front\Models\FrontBanner;
 use GP247\Front\Models\FrontBannerType;
 
@@ -40,8 +41,8 @@ class VendorBannerManager extends VendorResourcePanel
 
     /**
      * The `html` field holds raw markup the vendor writes by hand; exclude it from
-     * gp247_clean's htmlspecialchars pass in ResourcePanel::save() so the snippet
-     * survives as-is (parity with the legacy controller, which stored it raw).
+     * the plain-text pass in ResourcePanel::save() so its formatting survives; persist()
+     * cleans it.
      *
      * @var array<int, string>
      */
@@ -188,7 +189,7 @@ class VendorBannerManager extends VendorResourcePanel
             'image' => $data['image'] ?? '',
             'url' => $data['url'] ?? '',
             'name' => $data['name'] ?? '',
-            'html' => $data['html'] ?? '',
+            'html' => (new RichHtmlCleaner)->clean((string) ($data['html'] ?? '')),
             // WHY: fall back to 0 like the legacy `$data['type'] ?? 0` when no type
             // is selected.
             'type' => ($data['type'] ?? '') !== '' ? $data['type'] : 0,
