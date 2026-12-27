@@ -123,7 +123,10 @@ if (gp247_config_global('MultiVendor')) {
                         Route::get('/errors', 'VendorUploadController@getErrors')->name('vendor.lfm.getErrors');
                     });
 
-                    Route::group(['prefix' => 'uploads', 'namespace' => '\\UniSharp\\LaravelFilemanager\\Controllers\\'], function () {
+                    // The library changes files on GET, which CSRF does not cover: these actions run
+                    // only for a same-origin AJAX request, as in the admin file manager.
+                    $lfmWrite = [\GP247\Core\Middleware\LfmWriteRequestGuard::class];
+                    Route::group(['prefix' => 'uploads', 'namespace' => '\\UniSharp\\LaravelFilemanager\\Controllers\\'], function () use ($lfmWrite) {
                         // upload
 
                     // upload
@@ -146,12 +149,14 @@ if (gp247_config_global('MultiVendor')) {
                     Route::get('/domove', [
                         'uses' => 'ItemsController@domove',
                         'as' => 'vendor.lfm.domove',
+                        'middleware' => $lfmWrite,
                     ]);
                 
                     // folders
                     Route::get('/newfolder', [
                         'uses' => 'FolderController@getAddfolder',
                         'as' => 'vendor.lfm.getAddfolder',
+                        'middleware' => $lfmWrite,
                     ]);
                 
                     // list folders
@@ -168,16 +173,19 @@ if (gp247_config_global('MultiVendor')) {
                     Route::get('/cropimage', [
                         'uses' => 'CropController@getCropimage',
                         'as' => 'vendor.lfm.getCropimage',
+                        'middleware' => $lfmWrite,
                     ]);
                     Route::get('/cropnewimage', [
                         'uses' => 'CropController@getNewCropimage',
                         'as' => 'vendor.lfm.getCropnewimage',
+                        'middleware' => $lfmWrite,
                     ]);
                 
                     // rename
                     Route::get('/rename', [
                         'uses' => 'RenameController@getRename',
                         'as' => 'vendor.lfm.getRename',
+                        'middleware' => $lfmWrite,
                     ]);
                 
                     // scale/resize
@@ -188,6 +196,7 @@ if (gp247_config_global('MultiVendor')) {
                     Route::get('/doresize', [
                         'uses' => 'ResizeController@performResize',
                         'as' => 'vendor.lfm.performResize',
+                        'middleware' => $lfmWrite,
                     ]);
                 
                     // download
@@ -200,6 +209,7 @@ if (gp247_config_global('MultiVendor')) {
                     Route::get('/delete', [
                         'uses' => 'DeleteController@getDelete',
                         'as' => 'vendor.lfm.getDelete',
+                        'middleware' => $lfmWrite,
                     ]);
                     });
                 }
