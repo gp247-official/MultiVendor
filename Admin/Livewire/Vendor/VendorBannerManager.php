@@ -2,6 +2,7 @@
 
 namespace App\GP247\Plugins\MultiVendor\Admin\Livewire\Vendor;
 
+use App\GP247\Plugins\MultiVendor\Support\LinkUrl;
 use GP247\Front\Models\FrontBanner;
 use GP247\Front\Models\FrontBannerType;
 
@@ -159,7 +160,8 @@ class VendorBannerManager extends VendorResourcePanel
 
     /**
      * Validation rules — same meaningful constraint as the legacy
-     * VendorBannerController::postCreate() (sort must be a non-negative number).
+     * VendorBannerController::postCreate() (sort must be a non-negative number), plus a
+     * link that opens a page rather than running code.
      *
      * @return array<string, mixed>
      */
@@ -167,6 +169,8 @@ class VendorBannerManager extends VendorResourcePanel
     {
         return [
             'form.sort' => 'numeric|min:0',
+            // The storefront prints this link on the shop page (US-multi-vendor-pro-user-text-safe-output).
+            'form.url' => ['nullable', 'string', LinkUrl::rule()],
         ];
     }
 

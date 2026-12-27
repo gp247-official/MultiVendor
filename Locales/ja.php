@@ -329,6 +329,7 @@ return [
     'multi_vendor.shop.trust.response_rate' => 'ショップの申し立て回答率',
     'multi_vendor.shop.trust.review_reply_rate' => 'レビュー返信率',
     'multi_vendor.shop.trust.window' => '過去 :days 日間の :orders 件の注文に基づく',
+    'multi_vendor.banner.url_runs_code' => 'リンクは javascript:、vbscript:、data: で始めることはできません。',
     'multi_vendor.plan_self.title' => 'マイプラン',
     'multi_vendor.plan_self.help' => 'ショップに合ったプランを選択してください。料金は次回の出金から差し引かれるため、別途お支払いいただく必要はありません。',
     'multi_vendor.plan_self.current' => '現在のプラン',

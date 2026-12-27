@@ -664,7 +664,8 @@ class AppConfig extends ExtensionConfigDefault
             $l('multi_vendor.shop.hours', 'Opening hours', 'Giờ mở cửa'),
             $l('multi_vendor.shop.directory_title', 'Stores', 'Gian hàng'),
             $l('multi_vendor.shop.directory_search', 'Search stores by name', 'Tìm gian hàng theo tên'),
-            $l('multi_vendor.shop.no_stores', 'No stores found.', 'Không có gian hàng phù hợp.')
+            $l('multi_vendor.shop.no_stores', 'No stores found.', 'Không có gian hàng phù hợp.'),
+            $l('multi_vendor.banner.url_runs_code', 'The link cannot start with javascript:, vbscript: or data:.', 'Đường dẫn không được bắt đầu bằng javascript:, vbscript: hoặc data:.')
         ));
     }
 

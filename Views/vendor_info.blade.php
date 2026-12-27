@@ -43,6 +43,9 @@
         ? $banners->first()
         : \App\GP247\Plugins\MultiVendor\Storefront\ShopPageService::banners($store->id, 1)->first();
     $coverImage = $coverBanner->image ?? ($store->og_image ?: '');
+    // A banner saved before the form refused script links keeps its picture and loses the link.
+    $coverUrl = (string) ($coverBanner->url ?? '');
+    $coverUrl = \App\GP247\Plugins\MultiVendor\Support\LinkUrl::runsCode($coverUrl) ? '' : $coverUrl;
     $description = trim(strip_tags((string) $store->getDescription()));
     $ratingMax = function_exists('gp247_product_rating_max') ? gp247_product_rating_max($store->id) : 5;
     // The quick-order screens ship with the paid plugin; the button shows only when
@@ -59,8 +62,8 @@
          hardcoded hex painted the default template's blue on every other template. --}}
     <div class="relative bg-brand-600" style="height: 240px; background-image: linear-gradient(120deg, rgba(15,23,42,.55) 0%, rgba(15,23,42,0) 70%);" data-testid="multi-vendor-shop-cover">
         @if ($coverImage !== '')
-            @if (!empty($coverBanner->url))
-                <a href="{{ $coverBanner->url }}" target="{{ $coverBanner->target ?: '_self' }}" class="block w-full h-full">
+            @if ($coverUrl !== '')
+                <a href="{{ $coverUrl }}" target="{{ $coverBanner->target ?: '_self' }}" class="block w-full h-full">
                     <img src="{{ gp247_file($coverImage) }}" alt="{{ $coverBanner->name ?? $storeName }}" class="w-full h-full object-cover">
                 </a>
             @else

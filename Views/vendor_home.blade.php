@@ -40,7 +40,7 @@ $hasFilter = $searchKeyword !== '' || $categoryId !== '';
   @elseif ($tab === 'info')
     <div class="card p-6" data-testid="multi-vendor-shop-info">
       <h2 class="section-title mb-4">{{ $t('tab_info') }}</h2>
-      <div class="text-sm text-ink-700 leading-relaxed mb-6">{!! $store->getDescription() ?: '<span class="text-ink-400">—</span>' !!}</div>
+      <div class="text-sm text-ink-700 leading-relaxed mb-6">{!! e((string) $store->getDescription() ?: '—', false) !!}</div>
       <dl class="text-sm text-ink-700">
         @if (!empty($store->address))<div class="flex gap-4 py-3 border-t border-ink-100"><dt class="w-24 shrink-0 text-ink-400">{{ $t('address') }}</dt><dd>{{ $store->address }}</dd></div>@endif
         @if (!empty($store->phone))<div class="flex gap-4 py-3 border-t border-ink-100"><dt class="w-24 shrink-0 text-ink-400">{{ $t('phone') }}</dt><dd>{{ $store->phone }}</dd></div>@endif

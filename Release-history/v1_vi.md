@@ -5,6 +5,12 @@
 ## Giới thiệu
 Trang này ghi các phiên bản của plugin MultiVendor và những thay đổi đáng chú ý trong mỗi bản, để chủ sàn biết mình đang dùng bản nào và nâng cấp thì được gì. Tính năng chi tiết xem [tài liệu Tổng quan sàn](https://gp247.net/vi/docs/plugin-multi-vendor/multi-vendor-overview.html) trên gp247.net.
 
+## Phiên bản 1.1.7
+Khuyến nghị mọi sàn cập nhật.
+- **Nội dung vendor và khách nhập luôn hiện dạng chữ thường.** Mô tả gian hàng ở tab **Thông tin gian hàng** và thông tin khách ở màn đơn hàng của vendor hiện đúng như đã gõ, không bao giờ thành HTML.
+- **Đường dẫn của banner gian hàng phải mở một trang.** Banner có đường dẫn bắt đầu bằng `javascript:`, `vbscript:` hoặc `data:` không lưu được; banner cũ đã lưu đường dẫn như vậy vẫn hiện ảnh nhưng không còn link.
+- **Đăng ký vendor hoạt động trở lại.** Form đăng ký công khai tạo gian hàng theo template của sàn và đăng nhập vendor luôn; trước đây form dừng với một lỗi chung.
+
 ## Phiên bản 1.1.6
 - **Sàn mẫu là sàn đồ điện tử, ảnh khớp với sản phẩm.** `php artisan gp247:vendor-sample` nay tạo ba gian hàng điện tử với các danh mục như Laptop & Máy tính, Điện thoại & Máy tính bảng, Gaming hay Nhà thông minh, cùng 27 sản phẩm có tên thật bằng tiếng Việt, tiếng Anh và tiếng Nhật, mỗi sản phẩm hiện đúng ảnh của thiết bị đó. Khi site có dữ liệu mẫu của shop, mỗi sản phẩm còn nằm trong danh mục shop cùng chủ đề. Tên gian hàng, tài khoản vendor và đường dẫn sản phẩm giữ nguyên; gian hàng và sản phẩm của bạn không bị đụng tới.
 

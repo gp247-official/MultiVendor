@@ -125,6 +125,9 @@ class RegisterController extends RootVendorController
             'code' => $data['store_code'],
             'language' => 'en',
             'currency' => 'usd',
+            // The shop opens with the marketplace's template, as a shop the owner adds does; the
+            // default page blocks seeded below cannot be stored without one.
+            'template' => (string) AdminStore::where('id', GP247_STORE_ID_ROOT)->value('template'),
         ];
 
         // If the vendor is not auto-approved, set the status to 0

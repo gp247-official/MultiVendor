@@ -45,30 +45,30 @@
         <div class="{{ $panelClass }}">
             <table class="{{ $tableClass }}">
                 <tbody>
-                    <tr class="{{ $rowClass }}"><td class="{{ $tdTitle }}">{{ gp247_language_render('order.first_name') }}:</td><td class="{{ $tdValue }}">{!! $order->first_name !!}</td></tr>
+                    <tr class="{{ $rowClass }}"><td class="{{ $tdTitle }}">{{ gp247_language_render('order.first_name') }}:</td><td class="{{ $tdValue }}">{!! e((string) $order->first_name, false) !!}</td></tr>
 
                     @if (gp247_config_admin('customer_lastname'))
-                    <tr class="{{ $rowClass }}"><td class="{{ $tdTitle }}">{{ gp247_language_render('order.last_name') }}:</td><td class="{{ $tdValue }}">{!! $order->last_name !!}</td></tr>
+                    <tr class="{{ $rowClass }}"><td class="{{ $tdTitle }}">{{ gp247_language_render('order.last_name') }}:</td><td class="{{ $tdValue }}">{!! e((string) $order->last_name, false) !!}</td></tr>
                     @endif
 
                     @if (gp247_config_admin('customer_phone'))
-                    <tr class="{{ $rowClass }}"><td class="{{ $tdTitle }}">{{ gp247_language_render('order.phone') }}:</td><td class="{{ $tdValue }}">{!! $order->phone !!}</td></tr>
+                    <tr class="{{ $rowClass }}"><td class="{{ $tdTitle }}">{{ gp247_language_render('order.phone') }}:</td><td class="{{ $tdValue }}">{!! e((string) $order->phone, false) !!}</td></tr>
                     @endif
 
-                    <tr class="{{ $rowClass }}"><td class="{{ $tdTitle }}">{{ gp247_language_render('order.email') }}:</td><td class="{{ $tdValue }}">{!! empty($order->email) ? 'N/A' : $order->email !!}</td></tr>
+                    <tr class="{{ $rowClass }}"><td class="{{ $tdTitle }}">{{ gp247_language_render('order.email') }}:</td><td class="{{ $tdValue }}">{!! e(empty($order->email) ? 'N/A' : (string) $order->email, false) !!}</td></tr>
 
                     @if (gp247_config_admin('customer_company'))
-                    <tr class="{{ $rowClass }}"><td class="{{ $tdTitle }}">{{ gp247_language_render('order.company') }}:</td><td class="{{ $tdValue }}">{!! $order->company !!}</td></tr>
+                    <tr class="{{ $rowClass }}"><td class="{{ $tdTitle }}">{{ gp247_language_render('order.company') }}:</td><td class="{{ $tdValue }}">{!! e((string) $order->company, false) !!}</td></tr>
                     @endif
 
                     @if (gp247_config_admin('customer_postcode'))
-                    <tr class="{{ $rowClass }}"><td class="{{ $tdTitle }}">{{ gp247_language_render('order.postcode') }}:</td><td class="{{ $tdValue }}">{!! $order->postcode !!}</td></tr>
+                    <tr class="{{ $rowClass }}"><td class="{{ $tdTitle }}">{{ gp247_language_render('order.postcode') }}:</td><td class="{{ $tdValue }}">{!! e((string) $order->postcode, false) !!}</td></tr>
                     @endif
 
-                    <tr class="{{ $rowClass }}"><td class="{{ $tdTitle }}">{{ gp247_language_render('order.address1') }}:</td><td class="{{ $tdValue }}">{!! $order->address1 !!}</td></tr>
+                    <tr class="{{ $rowClass }}"><td class="{{ $tdTitle }}">{{ gp247_language_render('order.address1') }}:</td><td class="{{ $tdValue }}">{!! e((string) $order->address1, false) !!}</td></tr>
 
                     @if (gp247_config_admin('customer_address2'))
-                    <tr class="{{ $rowClass }}"><td class="{{ $tdTitle }}">{{ gp247_language_render('order.address2') }}:</td><td class="{{ $tdValue }}">{!! $order->address2 !!}</td></tr>
+                    <tr class="{{ $rowClass }}"><td class="{{ $tdTitle }}">{{ gp247_language_render('order.address2') }}:</td><td class="{{ $tdValue }}">{!! e((string) $order->address2, false) !!}</td></tr>
                     @endif
 
                     @if (gp247_config_admin('customer_country'))
@@ -216,7 +216,7 @@
                             if ($item->attribute && is_array(json_decode($item->attribute, true))) {
                                 $array = json_decode($item->attribute, true);
                                 foreach ($array as $key => $element) {
-                                    $html .= '<br><b>'.$attributesGroup[$key].'</b> : <i>'.gp247_render_option_price($element, $order->currency, $order->exchange_rate).'</i>';
+                                    $html .= '<br><b>'.e((string) ($attributesGroup[$key] ?? ''), false).'</b> : <i>'.gp247_render_option_price($element, $order->currency, $order->exchange_rate).'</i>';
                                 }
                             }
                         @endphp
@@ -243,14 +243,14 @@
                             @case('subtotal')
                             @case('tax')
                                 <tr class="{{ $rowClass }}">
-                                    <td class="{{ $tdLabel }}">{!! $element['title'] !!}:</td>
+                                    <td class="{{ $tdLabel }}">{!! e((string) $element['title'], false) !!}:</td>
                                     <td class="px-4 py-2 text-right text-gray-700 dark:text-gray-200 data-{{ $element['code'] }}">{{ gp247_currency_format($element['value']) }}</td>
                                 </tr>
                                 @break
 
                             @case('shipping')
                                 <tr class="{{ $rowClass }}">
-                                    <td class="{{ $tdLabel }}">{!! $element['title'] !!}:</td>
+                                    <td class="{{ $tdLabel }}">{!! e((string) $element['title'], false) !!}:</td>
                                     <td class="px-4 py-2 text-right text-gray-700 dark:text-gray-200">{{ $element['value'] }}</td>
                                 </tr>
                                 @break
@@ -258,14 +258,14 @@
                             @case('discount')
                             @case('received')
                                 <tr class="{{ $rowClass }}">
-                                    <td class="{{ $tdLabel }}">{!! $element['title'] !!}(-):</td>
+                                    <td class="{{ $tdLabel }}">{!! e((string) $element['title'], false) !!}(-):</td>
                                     <td class="px-4 py-2 text-right text-gray-700 dark:text-gray-200">{{ $element['value'] }}</td>
                                 </tr>
                                 @break
 
                             @case('total')
                                 <tr class="{{ $rowClass }} bg-gray-50 font-bold dark:bg-gray-700/50">
-                                    <td class="{{ $tdLabel }} font-bold">{!! $element['title'] !!}:</td>
+                                    <td class="{{ $tdLabel }} font-bold">{!! e((string) $element['title'], false) !!}:</td>
                                     <td class="px-4 py-2 text-right text-gray-800 dark:text-gray-100 data-{{ $element['code'] }}">{{ gp247_currency_format($element['value']) }}</td>
                                 </tr>
                                 @break
