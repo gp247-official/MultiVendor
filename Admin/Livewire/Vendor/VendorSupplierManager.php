@@ -50,7 +50,7 @@ class VendorSupplierManager extends VendorResourcePanel
      */
     protected function customFieldType(): string
     {
-        return 'shop_supplier';
+        return (new ShopSupplier)->getTable();
     }
 
     /**
@@ -62,7 +62,8 @@ class VendorSupplierManager extends VendorResourcePanel
      */
     public function customFields()
     {
-        return gp247_custom_field_list('shop_supplier');
+        // WHY getTable(): definitions are kept under the table name with its prefix.
+        return gp247_custom_field_list((new ShopSupplier)->getTable());
     }
 
     /**
@@ -250,7 +251,7 @@ class VendorSupplierManager extends VendorResourcePanel
         // ResourcePanel::save() can re-fill the form and keep it on screen.
         $this->editingId = (string) $supplier->id;
 
-        gp247_custom_field_update($this->customFieldsPayload(), $supplier->id, 'shop_supplier');
+        gp247_custom_field_update($this->customFieldsPayload(), $supplier->id, $supplier->getTable());
     }
 
     /**

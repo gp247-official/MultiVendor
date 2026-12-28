@@ -58,6 +58,9 @@
         $configLayoutPage['vendor_index'] = $extensionPath.'::lang.layout_block_page.vendor_index';
         config(['gp247-config.front.layout_page' => $configLayoutPage]);
 
+        // The vendor supplier form shows custom fields: offered first on the Custom field screen (core >= 3.28).
+        config(['gp247-config.admin.custom_field_types' => array_merge((array) config('gp247-config.admin.custom_field_types', []), [GP247_DB_PREFIX . 'shop_supplier'])]);
+
         // S3-3: dispute box under the customer's order page through the storefront
         // extension point (ADR front_storefront-plugin-hooks) — no template edit
         // needed once the screen calls gp247_render_plugin_hook('shop_order_detail_bottom').

@@ -5,6 +5,9 @@
 ## Giới thiệu
 Trang này ghi các phiên bản của plugin MultiVendor và những thay đổi đáng chú ý trong mỗi bản, để chủ sàn biết mình đang dùng bản nào và nâng cấp thì được gì. Tính năng chi tiết xem [tài liệu Tổng quan sàn](https://gp247.net/vi/docs/plugin-multi-vendor/multi-vendor-overview.html) trên gp247.net.
 
+## Phiên bản 1.2.2
+- **Trường tuỳ chỉnh của nhà cung cấp dùng được ở khu vendor.** Trường mà sàn tạo cho nhà cung cấp nay hiện trong form của vendor và được lưu lại.
+
 ## Phiên bản 1.2.1
 - **Trình soạn nội dung sản phẩm ở khu vendor được cập nhật bảo mật trở lại.** Với GP247 Core 3.26, màn sản phẩm của vendor dùng HugeRTE, bản kế tục còn được duy trì của trình soạn thảo trước, các nút giữ nguyên. Plugin vẫn chạy với Core 3.24.
 - **Ảnh lấy từ trình quản lý tệp.** Dán hoặc kéo ảnh vào bài sẽ bị từ chối kèm lời nhắc, vì ảnh đó bị lưu thẳng trong nội dung và làm mọi trang chậm đi. Địa chỉ ảnh được lưu đúng như đã chọn nên hiện được cả trong email và ứng dụng.
