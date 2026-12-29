@@ -53,11 +53,19 @@
                 :value="$country"
                 :error="$errors->first('country')" />
 
-            <x-gp247::input name="password" id="password" type="text"
+            <x-gp247::input name="password" id="password" type="password" autocomplete="new-password"
                 :label="gp247_language_render('multi_vendor.password')"
-                :value="old('password') ?? ''"
                 :error="$errors->first('password')"
                 :help="$vendor ? gp247_language_render('multi_vendor.admin.keep_password') : null" />
+
+            <x-gp247::input name="password_confirmation" id="password_confirmation" type="password" autocomplete="new-password"
+                :label="gp247_language_render('multi_vendor.password_confirm')" />
+
+            <x-gp247::input name="current_password" id="current_password" type="password" autocomplete="current-password"
+                :label="gp247_language_quickly('multi_vendor.current_password', 'Current password')"
+                :error="$errors->first('current_password')"
+                :help="gp247_language_quickly('multi_vendor.current_password_help', 'Needed only when you change the password or the e-mail.')"
+                data-testid="multi-vendor-setting-current-password" />
         </div>
 
         <x-slot:footer>

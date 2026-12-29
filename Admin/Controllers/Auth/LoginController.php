@@ -8,6 +8,7 @@ use GP247\Core\Models\AdminCountry;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Lang;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Facades\Validator;
 
@@ -115,10 +116,48 @@ class LoginController extends RootVendorController
             ->with($data);
     }
 
+    /** What a vendor changes on the account page. WHY a list: the store and the state of the account belong to the marketplace. */
+    private const ACCOUNT_FIELDS = ['first_name', 'last_name', 'phone', 'postcode', 'email', 'address1', 'address2', 'country', 'password'];
+
+    /** Fields never sent back to the browser. */
+    private const PASSWORD_FIELDS = ['password', 'password_confirmation', 'current_password'];
+
+    private const CURRENT_PASSWORD_TRIES = 5;
+
+    /**
+     * Whether the person at the keyboard knows the password of the signed-in account: an open
+     * session alone must not be enough to take the account over.
+     *
+     * @param AdminVendorUser|\App\GP247\Plugins\MultiVendor\Models\VendorUser $vendor
+     * @param string $typed
+     * @return string|null Why not, or null when the password is right.
+     *
+     * @aidlc-unit multi-vendor-pro
+     * @aidlc-story US-multi-vendor-vendor-account-safe
+     */
+    private function currentPasswordError($vendor, #[\SensitiveParameter] string $typed): ?string
+    {
+        if ($typed === '') {
+            return gp247_language_quickly('multi_vendor.current_password_required', 'Enter your current password to change the password or the e-mail.');
+        }
+        $key = 'vendor-current-password:' . $vendor->id;
+        if (RateLimiter::tooManyAttempts($key, self::CURRENT_PASSWORD_TRIES)) {
+            return str_replace(':seconds', (string) RateLimiter::availableIn($key), gp247_language_quickly('multi_vendor.current_password_throttled', 'Too many tries. Wait :seconds seconds.'));
+        }
+        // An account set before core 3.12 may hold the hash of the encoded form of its password.
+        if (!\GP247\Core\Support\Password\LegacyEncodedPassword::matchesEitherForm($typed, (string) $vendor->password)) {
+            RateLimiter::hit($key, 60);
+
+            return gp247_language_quickly('multi_vendor.current_password_wrong', 'The current password is not correct.');
+        }
+        RateLimiter::clear($key);
+
+        return null;
+    }
+
     public function putSetting()
     {
         $vendor = vendor()->user();
-        $data = request()->all();
 
         $arraycountry = (new AdminCountry)->pluck('code')->toArray();
 
@@ -126,7 +165,7 @@ class LoginController extends RootVendorController
         $validate = [
             'first_name' => 'required|string|max:100',
             'last_name' => 'required|string|max:100',
-            'password' => \App\GP247\Plugins\MultiVendor\Support\VendorPasswordPolicy::rules(false),
+            'password' => array_merge(\App\GP247\Plugins\MultiVendor\Support\VendorPasswordPolicy::rules(false), ['confirmed']),
             'email' => 'nullable|string|email|max:255|unique:"'.AdminVendorUser::class.'",email,'.$vendor['id'].',id',
         ];
         $validate['address1'] = 'nullable|string|max:100';
@@ -148,6 +187,7 @@ class LoginController extends RootVendorController
             'email.email'          => gp247_language_render('validation.email', ['attribute'=> gp247_language_render('multi_vendor.email')]),
             'phone.regex'          => gp247_language_render('multi_vendor.phone_regex'),
             'postcode.min'         => gp247_language_render('validation.min', ['attribute'=> gp247_language_render('multi_vendor.postcode')]),
+            'password.confirmed'   => gp247_language_render('validation.confirmed', ['attribute'=> gp247_language_render('multi_vendor.password')]),
             'password.min'         => gp247_language_render('validation.min', ['attribute'=> gp247_language_render('multi_vendor.password')]),
             'country.min'          => gp247_language_render('validation.min', ['attribute'=> gp247_language_render('multi_vendor.country')]),
             'first_name.max'       => gp247_language_render('validation.max', ['attribute'=> gp247_language_render('multi_vendor.first_name')]),
@@ -162,7 +202,24 @@ class LoginController extends RootVendorController
         if ($validator->fails()) {
             return redirect()->back()
                 ->withErrors($validator)
-                ->withInput();
+                ->withInput(request()->except(self::PASSWORD_FIELDS));
+        }
+
+        $current = is_string($data['current_password'] ?? null) ? $data['current_password'] : '';
+        $data = array_intersect_key($data, array_flip(self::ACCOUNT_FIELDS));
+        $data['email'] = strtolower((string) ($data['email'] ?? ''));
+        if ($data['email'] === '') {
+            // The e-mail is what the vendor signs in with: an empty field keeps it.
+            unset($data['email']);
+        }
+        // WHY the e-mail too: password reset links go to it.
+        if (!empty($data['password']) || (isset($data['email']) && $data['email'] !== strtolower((string) $vendor->email))) {
+            $problem = $this->currentPasswordError($vendor, $current);
+            if ($problem !== null) {
+                return redirect()->back()
+                    ->withErrors(['current_password' => $problem])
+                    ->withInput(request()->except(self::PASSWORD_FIELDS));
+            }
         }
 
         if (!empty($data['password'])) {
@@ -170,9 +227,7 @@ class LoginController extends RootVendorController
         } else {
             unset($data['password']);
         }
-        $data['email'] = strtolower($data['email']);
-        $dataClean = gp247_clean($data);
-        $vendor->update($dataClean);
+        $vendor->update(gp247_clean($data, ['password']));
 
         return redirect()->route('vendor_admin.home')->with('success', gp247_language_render('action.edit_success'));
 

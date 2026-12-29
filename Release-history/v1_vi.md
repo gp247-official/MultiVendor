@@ -5,6 +5,11 @@
 ## Giới thiệu
 Trang này ghi các phiên bản của plugin MultiVendor và những thay đổi đáng chú ý trong mỗi bản, để chủ sàn biết mình đang dùng bản nào và nâng cấp thì được gì. Tính năng chi tiết xem [tài liệu Tổng quan sàn](https://gp247.net/vi/docs/plugin-multi-vendor/multi-vendor-overview.html) trên gp247.net.
 
+## Phiên bản 1.2.3
+Khuyến nghị mọi sàn cập nhật.
+- **Tài khoản vendor được bảo vệ tốt hơn.** Đổi mật khẩu hoặc email ở màn tài khoản cần nhập mật khẩu hiện tại, mật khẩu mới nhập hai lần. Form tài khoản và form đăng ký chỉ lưu thông tin cá nhân của vendor.
+- **Đổi mật khẩu thì các thiết bị khác bị đăng xuất.** Áp dụng cả khi vendor dùng "Quên mật khẩu" hoặc sàn đặt lại mật khẩu; trình duyệt vừa đổi vẫn đăng nhập. Cần GP247 Core 3.25 trở lên.
+
 ## Phiên bản 1.2.2
 - **Trường tuỳ chỉnh của nhà cung cấp dùng được ở khu vendor.** Trường mà sàn tạo cho nhà cung cấp nay hiện trong form của vendor và được lưu lại.
 

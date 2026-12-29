@@ -28,6 +28,15 @@
         app('router')->aliasMiddleware('vendor.storeId', \App\GP247\Plugins\MultiVendor\Middleware\AdminStoreId::class);
         app('router')->middlewareGroup('vendor', ['vendor.auth', 'vendor.storeId', 'localization']);
 
+        // Remember which password a vendor session signed in with (Middleware\Authenticate compares it).
+        if (class_exists(\GP247\Core\Support\PasswordSession::class)) {
+            \Illuminate\Support\Facades\Event::listen(\Illuminate\Auth\Events\Login::class, static function ($event): void {
+                if ($event->guard === 'vendor') {
+                    \GP247\Core\Support\PasswordSession::mark('vendor', $event->user);
+                }
+            });
+        }
+
         //Load helper
         foreach (glob(__DIR__.'/Helpers/*.php') as $filename) {
             require_once $filename;

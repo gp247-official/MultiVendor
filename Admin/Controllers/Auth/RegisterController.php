@@ -116,7 +116,7 @@ class RegisterController extends RootVendorController
         if ($validator->fails()) {
             return redirect()->back()
                 ->withErrors($validator)
-                ->withInput();
+                ->withInput(request()->except(['password', 'password_confirmation']));
         }
         $data['password'] = gp247_password_hash($data['password']);
         $data['email'] = strtolower($data['email']);
@@ -135,8 +135,8 @@ class RegisterController extends RootVendorController
             $dataStore['status'] = 0;
         }
 
-        unset($data['password_confirmation']);;
-        unset($data['store_code']);;
+        // WHY a list: everything else about the account (its store, its state) is decided here, not by the form.
+        $data = array_intersect_key($data, array_flip(['first_name', 'last_name', 'phone', 'postcode', 'email', 'address1', 'address2', 'country', 'password']));
         $dataClean = gp247_clean($data, ['password']);
 
         CreatingVendorUser::dispatch($dataClean);

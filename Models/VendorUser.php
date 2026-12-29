@@ -85,6 +85,15 @@ class VendorUser extends Authenticatable
             //
         }
         );
+        // A new password, whoever sets it, ends the vendor's other sessions and an earlier reset link.
+        if (class_exists(\GP247\Core\Support\PasswordSession::class)) {
+            static::updating(static fn ($vendor) => \GP247\Core\Support\PasswordSession::changing($vendor));
+            static::updated(static function ($vendor): void {
+                if ($vendor->wasChanged('password') && config('auth.guards.vendor') !== null) {
+                    \GP247\Core\Support\PasswordSession::changed('vendor', 'vendors', $vendor);
+                }
+            });
+        }
         //Uuid
         static::creating(function ($model) {
             if (empty($model->{$model->getKeyName()})) {

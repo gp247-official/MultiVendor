@@ -24,6 +24,15 @@ class Authenticate
             return redirect()->guest($redirectTo);
         }
         
+        // The password was changed since this session signed in: whoever holds it signs in again.
+        // WHY class_exists: core has this from 3.25; the plugin still runs on 3.24.
+        if (class_exists(\GP247\Core\Support\PasswordSession::class) && \GP247\Core\Support\PasswordSession::ended('vendor', $request)) {
+            \GP247\Core\Support\PasswordSession::close('vendor', $request);
+            if (!$this->shouldPassThrough($request)) {
+                return redirect()->guest($redirectTo);
+            }
+        }
+
         // Check if logged in user has store_id
         if (vendor()->user() && empty(vendor()->user()->store_id) && !$this->shouldPassThrough($request)) {
             Auth::guard('vendor')->logout();
