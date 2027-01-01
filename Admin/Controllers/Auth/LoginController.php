@@ -213,7 +213,8 @@ class LoginController extends RootVendorController
             unset($data['email']);
         }
         // WHY the e-mail too: password reset links go to it.
-        if (!empty($data['password']) || (isset($data['email']) && $data['email'] !== strtolower((string) $vendor->email))) {
+        $needsPassword = !empty($data['password']) || (isset($data['email']) && $data['email'] !== strtolower((string) $vendor->email));
+        if ($needsPassword) {
             $problem = $this->currentPasswordError($vendor, $current);
             if ($problem !== null) {
                 return redirect()->back()
@@ -227,7 +228,24 @@ class LoginController extends RootVendorController
         } else {
             unset($data['password']);
         }
-        $vendor->update(gp247_clean($data, ['password']));
+        $saved = $vendor->getConnection()->transaction(function () use ($vendor, $data, $needsPassword): bool {
+            // WHY: the current password was checked against the row as it was read; only write while
+            // the account still has that very password.
+            if ($needsPassword) {
+                $stored = AdminVendorUser::query()->whereKey($vendor->getKey())->lockForUpdate()->toBase()->value('password');
+                if (!hash_equals((string) $vendor->getRawOriginal('password'), (string) $stored)) {
+                    return false;
+                }
+            }
+            $vendor->update(gp247_clean($data, ['password']));
+
+            return true;
+        });
+        if (!$saved) {
+            return redirect()->back()
+                ->withErrors(['current_password' => gp247_language_quickly('multi_vendor.current_password_wrong', 'The current password is not correct.')])
+                ->withInput(request()->except(self::PASSWORD_FIELDS));
+        }
 
         return redirect()->route('vendor_admin.home')->with('success', gp247_language_render('action.edit_success'));
 

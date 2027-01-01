@@ -143,13 +143,16 @@ final class ShopPageService
     }
 
     /**
-     * Map a storefront sort key to [column, direction]; unknown → default order.
+     * Map a storefront sort key to [column, direction]; unknown → default order, and so is
+     * a price order while the store hides its prices.
      *
      * @return array{0: string, 1: string}
      */
     public static function sortFor(string $filterSort): array
     {
-        return self::SORTS[$filterSort] ?? ['sort', 'asc'];
+        $sort = self::SORTS[$filterSort] ?? ['sort', 'asc'];
+
+        return $sort[0] === 'price' && !gp247_config('product_price', config('app.storeId')) ? ['sort', 'asc'] : $sort;
     }
 
     /**

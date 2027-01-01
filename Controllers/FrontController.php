@@ -159,21 +159,8 @@ class FrontController extends RootFrontController
      */
     protected function _categoryVendorDetail($alias, $storeId)
     {
-        $sortBy = 'sort';
-        $sortOrder = 'asc';
         $filter_sort = request('filter_sort') ?? '';
-        $filterArr = [
-            'price_desc' => ['price', 'desc'],
-            'price_asc' => ['price', 'asc'],
-            'sort_desc' => ['sort', 'desc'],
-            'sort_asc' => ['sort', 'asc'],
-            'id_desc' => ['id', 'desc'],
-            'id_asc' => ['id', 'asc'],
-        ];
-        if (array_key_exists($filter_sort, $filterArr)) {
-            $sortBy    = $filterArr[$filter_sort][0];
-            $sortOrder = $filterArr[$filter_sort][1];
-        }
+        [$sortBy, $sortOrder] = ShopPageService::sortFor(is_string($filter_sort) ? $filter_sort : '');
 
         $category = (new VendorCategory)->getDetail($alias, $type = 'alias', $storeId);
         if ($category) {
